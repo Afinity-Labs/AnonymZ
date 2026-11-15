@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>AnonymZ.io</title>
-  <link rel="stylesheet" href="/assets/app.css">
-  <script src="/assets/app.js" defer></script>
+  <link rel="stylesheet" href="/assets/app.css?v=2">
+  <script src="/assets/app.js?v=2" defer></script>
 </head>
-<body>
-  <button class="nav-icon" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteMenu" hidden>Menu</button>
+<body class="home-page">
+  <button class="nav-icon" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="siteMenu" hidden>
+    <span></span><span></span><span></span>
+  </button>
   <nav class="nav-content" id="siteMenu" aria-label="Site" hidden>
     <button type="button" data-section="home">Home</button>
     <button type="button" data-section="about">About</button>
@@ -18,15 +20,23 @@
 
   <main class="container">
     <section id="home" data-page>
-      <h1 tabindex="-1">AnonymZ.io</h1>
+      <h1 tabindex="-1">Welcome to AnonymZ.io</h1>
       <p>Share a link that hides the original referring page. Visitors can review the destination before opening it.</p>
+      <p>For more information or to contribute, visit our GitHub page or join our Discord support server.</p>
+
+      <div class="site-links">
+        <a class="button" href="https://www.paypal.com/donate?hosted_button_id=WHUGFBKXXCJ5G">Donate</a>
+        <a class="button" href="https://github.com/Afinity-Labs/AnonymZ/">View on GitHub</a>
+        <a class="button" href="https://discord.gg/69XMGvG7fP">Discord</a>
+      </div>
 
       <form id="linkForm" method="get" action="/redirect.php">
-        <label for="urlInput">Destination URL</label>
-        <input type="text" id="urlInput" name="url" inputmode="url" autocomplete="off" aria-describedby="urlError"
-          autocapitalize="none" spellcheck="false" placeholder="https://example.com" required>
+        <h2>Generate Anonymized URL</h2>
+        <input type="text" id="urlInput" name="url" inputmode="url" autocomplete="off"
+          aria-label="Destination URL" aria-describedby="urlError"
+          autocapitalize="none" spellcheck="false" placeholder="Enter URL here" required>
         <p class="status error" id="urlError" role="alert"></p>
-        <button type="submit" class="button" id="generateButton">Preview destination</button>
+        <div><button type="submit" class="button" id="generateButton">Preview destination</button></div>
       </form>
 
       <div id="anonymizedUrlSection" hidden>
@@ -39,11 +49,6 @@
       </div>
       <p class="status" id="linkStatus" role="status"></p>
 
-      <footer class="site-links">
-        <a href="https://www.paypal.com/donate?hosted_button_id=WHUGFBKXXCJ5G">Donate</a>
-        <a href="https://github.com/Afinity-Labs/AnonymZ/">GitHub</a>
-        <a href="https://discord.gg/69XMGvG7fP">Discord</a>
-      </footer>
     </section>
 
     <section id="about" data-page hidden>

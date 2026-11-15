@@ -91,7 +91,7 @@ if ($method !== 'GET' && $method !== 'HEAD') {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title><?= $destination ? 'Confirm destination' : 'Unable to redirect' ?> | AnonymZ.io</title>
-  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/app.css?v=2">
 </head>
 <body>
   <main class="container">

@@ -68,8 +68,7 @@ input::placeholder {
   color: #a7adba;
 }
 
-.button,
-.nav-icon {
+.button {
   display: inline-block;
   padding: .6rem .9rem;
   border: 0;
@@ -81,8 +80,7 @@ input::placeholder {
   cursor: pointer;
 }
 
-.button:hover,
-.nav-icon:hover {
+.button:hover {
   background: #c3ceff;
 }
 
@@ -104,9 +102,66 @@ input::placeholder {
   margin-top: 1.5rem;
 }
 
-.text-link,
-.site-links a {
+.text-link {
   color: #b6c6ff;
+}
+
+.home-page {
+  font-family: Arial, sans-serif;
+  color: #fff;
+  line-height: normal;
+  padding: 3.5rem 1rem;
+}
+
+.home-page .container {
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px #0003;
+}
+
+.home-page h1 {
+  margin: .67em 0;
+}
+
+.home-page p {
+  margin: 1em 0;
+}
+
+.home-page form {
+  margin-top: 0;
+}
+
+.home-page .button {
+  padding: 10px 20px;
+  border-radius: 5px;
+  background: #586db5;
+  color: #fff;
+  font-weight: 400;
+}
+
+.home-page .button:hover {
+  background: #4b5e9d;
+}
+
+.home-page input {
+  width: 84%;
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid #7289da;
+  border-radius: 4px;
+  background: #2c2f33;
+}
+
+.home-page #generateButton {
+  margin-top: 20px;
+}
+
+.home-page .status:empty {
+  margin: 0;
+}
+
+.home-page :is(#about, #usage) h1 {
+  color: #aab9f5;
 }
 
 #anonymizedUrlSection {
@@ -140,7 +195,33 @@ input::placeholder {
 }
 
 .nav-icon {
-  top: .75rem;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  padding: 7px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-icon span {
+  display: block;
+  height: 3px;
+  margin: 6px 0;
+  background: #fff;
+}
+
+.nav-icon[aria-expanded="true"] span:first-child {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.nav-icon[aria-expanded="true"] span:nth-child(2) {
+  visibility: hidden;
+}
+
+.nav-icon[aria-expanded="true"] span:last-child {
+  transform: translateY(-9px) rotate(-45deg);
 }
 
 .nav-content {
