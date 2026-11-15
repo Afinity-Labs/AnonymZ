@@ -1,189 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
   <title>AnonymZ.io</title>
-
-  <link rel="stylesheet" href="/assets/app.css" />
+  <link rel="stylesheet" href="/assets/app.css">
   <script src="/assets/app.js" defer></script>
 </head>
-
 <body>
-  <div class="container">
+  <button class="nav-icon" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteMenu" hidden>Menu</button>
+  <nav class="nav-content" id="siteMenu" aria-label="Site" hidden>
+    <button type="button" data-section="home">Home</button>
+    <button type="button" data-section="about">About</button>
+    <button type="button" data-section="usage">Usage</button>
+  </nav>
 
-    <!-- Hamburger Menu Icon -->
-    <div class="nav-icon" onclick="toggleMenu()">
-      <div class="bar1"></div>
-      <div class="bar2"></div>
-      <div class="bar3"></div>
-    </div>
+  <main class="container">
+    <section id="home" data-page>
+      <h1 tabindex="-1">AnonymZ.io</h1>
+      <p>Share a link that hides the original referring page. Visitors can review the destination before opening it.</p>
 
-    <!-- Dropdown Menu -->
-    <div class="nav-content" id="myDropdown">
-      <a href="#" onclick="switchSection('defaultSection'); hideMenu()">Home</a>
-      <a href="#" onclick="switchSection('aboutSection'); hideMenu()">About</a>
-      <a href="#" onclick="switchSection('usageSection'); hideMenu()">Usage</a>
-    </div>
+      <form id="linkForm" method="get" action="/redirect.php">
+        <label for="urlInput">Destination URL</label>
+        <input type="text" id="urlInput" name="url" inputmode="url" autocomplete="off" aria-describedby="urlError"
+          autocapitalize="none" spellcheck="false" placeholder="https://example.com" required>
+        <p class="status error" id="urlError" role="alert"></p>
+        <button type="submit" class="button" id="generateButton">Preview destination</button>
+      </form>
 
-    <!-- HOME -->
-    <div id="defaultSection" class="hidden-section active">
-      <h1>Welcome to AnonymZ.io</h1>
-
-      <p>
-        AnonymZ.io offers secure link anonymization to protect privacy and
-        secure web traffic sources.
-      </p>
-
-      <p>
-        For more information or to contribute, visit our GitHub page or join
-        our Discord support server.
-      </p>
-
-      <a href="https://www.paypal.com/donate?hosted_button_id=WHUGFBKXXCJ5G" class="button">
-        Donate
-      </a>
-      <a href="https://github.com/Afinity-Labs/AnonymZ/" class="button">
-        View on GitHub
-      </a>
-      <a href="https://discord.gg/69XMGvG7fP" class="button">
-        Discord
-      </a>
-
-      <div>
-        <h2>Generate Anonymized URL</h2>
-
-        <input
-          type="text"
-          id="urlInput"
-          class="url-input"
-          placeholder="Enter URL here"
-          onkeypress="handleKeyPress(event)"
-        />
-
-        <button onclick="generateAnonymizedUrl()" class="button">
-          Generate Link
-        </button>
-
-        <div id="anonymizedUrlSection" class="url-section" style="display:none;">
-          <input
-            type="text"
-            id="anonymizedUrl"
-            class="url-output"
-            readonly
-          />
-
-          <div class="button-group">
-            <button onclick="copyToClipboard()" class="button">Copy</button>
-            <a
-              id="useLink"
-              href=""
-              target="_blank"
-              rel="noopener noreferrer"
-              class="button"
-            >
-              Visit
-            </a>
-          </div>
+      <div id="anonymizedUrlSection" hidden>
+        <label for="anonymizedUrl">Shareable link</label>
+        <input type="text" id="anonymizedUrl" readonly>
+        <div class="button-group">
+          <button type="button" id="copyLink" class="button">Copy link</button>
+          <a id="useLink" class="button" target="_blank" rel="noopener noreferrer">Preview link</a>
         </div>
       </div>
-    </div>
+      <p class="status" id="linkStatus" role="status"></p>
 
-    <!-- ABOUT -->
-    <div id="aboutSection" class="hidden-section">
-      <center>
-        <h1>About Us</h1>
+      <footer class="site-links">
+        <a href="https://www.paypal.com/donate?hosted_button_id=WHUGFBKXXCJ5G">Donate</a>
+        <a href="https://github.com/Afinity-Labs/AnonymZ/">GitHub</a>
+        <a href="https://discord.gg/69XMGvG7fP">Discord</a>
+      </footer>
+    </section>
 
-        <p>
-          Welcome to <strong>AnonymZ.io</strong>, your trusted partner in
-          enhancing online privacy and security. We are dedicated to
-          anonymizing links for various online services, including Usenet and
-          Torrent systems.
-        </p>
+    <section id="about" data-page hidden>
+      <h1 tabindex="-1">About AnonymZ</h1>
+      <p>AnonymZ hides the original referring page when a visitor continues to a destination. The destination still receives the visitor’s IP address and can use its own cookies or tracking.</p>
+      <p>The destination URL is part of the shared link. Anyone with the link can read it. Keep links containing private tokens out of public posts.</p>
+      <p>The application uses no accounts, cookies, or third-party telemetry. The server and its infrastructure may retain operational logs.</p>
+      <p><a class="text-link" href="https://github.com/Afinity-Labs/AnonymZ">View the source on GitHub</a></p>
+      <button type="button" data-section="home" class="button">Return Home</button>
+    </section>
 
-        <p>
-          Our service provides a crucial layer of security, protecting the
-          privacy of users by masking the sources of web traffic and preventing
-          potential tracking.
-        </p>
-
-        <h2>Our Commitment</h2>
-
-        <p>
-          <strong>No Logging:</strong> AnonymZ.io does not keep any logs of user
-          activity. Infrastructure providers may keep operational logs for
-          protection purposes.
-        </p>
-
-        <p>
-          <strong>Open Source:</strong> This project is open-source and
-          available on
-          <a href="https://github.com/Afinity-Labs/AnonymZ" class="text-link">
-            GitHub
-          </a>.
-        </p>
-
-        <p>
-          Whether you are a casual internet user or a service provider,
-          <strong>AnonymZ.io</strong> is committed to ensuring your activities
-          remain private and secure.
-        </p>
-
-        <div class="button-group">
-          <a href="#" onclick="switchSection('defaultSection'); hideMenu()" class="button">
-            Return Home
-          </a>
-          <a href="https://www.paypal.com/donate?hosted_button_id=WHUGFBKXXCJ5G" class="button">
-            Donate via PayPal
-          </a>
-        </div>
-
-        <p>
-          Donations help cover domain and server costs and keep the service
-          free and accessible.
-        </p>
-
-        <a href="#" onclick="switchSection('usageSection'); hideMenu()" class="button">
-          Learn How to Use Our Service
-        </a>
-      </center>
-    </div>
-
-    <!-- USAGE -->
-    <div id="usageSection" class="hidden-section">
-      <h2>How to Use</h2>
-
-        <p>
-        To anonymize a link, enter the URL you wish to anonymize into the input field on the home page.
-        </p>
-
-      <h3>Using as a Referrer</h3>
-
-        <p>
-        Append your destination URL after the question mark. Full URLs are supported, and URLs without a scheme will automatically default to HTTPS.
-        </p>
-
-          <code>https://anonymz.io/?https://google.ca</code>
-
-      <h3>Integrating via .htaccess</h3>
-
-        <pre>
-        RewriteEngine On
-        RewriteCond %{HTTP_REFERER} !^$
-        RewriteCond %{HTTP_REFERER} !^https://anonymz.io/ [NC]
-        RewriteRule .* https://anonymz.io/?%{HTTP_REFERER} [R=302,L]
-        </pre>
-
-        <p>
-        This ensures inbound traffic is routed through AnonymZ.io before reaching your site.
-        </p>
-
-        <a href="#" onclick="switchSection('defaultSection'); hideMenu()" class="button">
-        Return Home
-        </a>
-    </div>
-  </div>
+    <section id="usage" data-page hidden>
+      <h1 tabindex="-1">How to use AnonymZ</h1>
+      <p>Paste an HTTP or HTTPS URL on the homepage, generate a link, then copy it to share. URLs without a scheme use HTTPS.</p>
+      <p>For integrations, append the percent-encoded destination to <code>https://anonymz.io/?url=</code>. The visitor sees the full destination and chooses whether to continue.</p>
+      <p class="destination-url"><code>https://anonymz.io/?url=https%3A%2F%2Fexample.com%2F</code></p>
+      <button type="button" data-section="home" class="button">Return Home</button>
+    </section>
+  </main>
 </body>
 </html>
-

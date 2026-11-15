@@ -1,111 +1,106 @@
-document.addEventListener('DOMContentLoaded', function () {
-  // -------------------------------
-  // Section handling
-  // -------------------------------
+const menuToggle = document.getElementById('menuToggle');
+const siteMenu = document.getElementById('siteMenu');
+const pages = document.querySelectorAll('[data-page]');
 
-  const sections = document.querySelectorAll('.hidden-section');
-  sections.forEach(section => (section.style.display = 'none'));
+function setMenuOpen(open) {
+  siteMenu.hidden = !open;
+  menuToggle.setAttribute('aria-expanded', String(open));
+}
 
-  const defaultSection = document.getElementById('defaultSection');
-  if (defaultSection) defaultSection.style.display = 'block';
-
-  // -------------------------------
-  // Menu handling
-  // -------------------------------
-
-  const navIcon = document.querySelector('.nav-icon');
-  const myDropdown = document.getElementById('myDropdown');
-
-  window.toggleMenu = function () {
-    navIcon.classList.toggle('change');
-    myDropdown.style.display =
-      myDropdown.style.display === 'block' ? 'none' : 'block';
-  };
-
-  window.hideMenu = function () {
-    navIcon.classList.remove('change');
-    myDropdown.style.display = 'none';
-  };
-
-  myDropdown.addEventListener('mouseover', () => {
-    myDropdown.style.display = 'block';
-  });
-
-  myDropdown.addEventListener('mouseout', () => {
-    if (!navIcon.classList.contains('change')) {
-      myDropdown.style.display = 'none';
-    }
-  });
-
-  document.addEventListener('click', event => {
-    if (!navIcon.contains(event.target) && !myDropdown.contains(event.target)) {
-      hideMenu();
-    }
-  });
-
-  // -------------------------------
-  // Section switching
-  // -------------------------------
-
-  window.switchSection = function (sectionId) {
-    sections.forEach(section => (section.style.display = 'none'));
-
-    const target = document.getElementById(sectionId);
-    if (target) target.style.display = 'block';
-
-    hideMenu();
-  };
-
-  // -------------------------------
-  // URL generation (IMPORTANT PART)
-  // -------------------------------
-
-  window.generateAnonymizedUrl = function () {
-    const rawInput = document.getElementById('urlInput').value.trim();
-    if (!rawInput) return;
-
-    // Encode exactly once. redirect.php decodes exactly one layer back,
-    // so pre-decoding here would strip any percent-encoding that's
-    // actually part of the destination URL itself (e.g. %20 or %25).
-    const anonymizedUrl =
-      'https://anonymz.io/?' + encodeURIComponent(rawInput);
-
-    const output = document.getElementById('anonymizedUrl');
-    const section = document.getElementById('anonymizedUrlSection');
-    const useLink = document.getElementById('useLink');
-
-    output.value = anonymizedUrl;
-    useLink.href = anonymizedUrl;
-    section.style.display = 'block';
-  };
-
-  // -------------------------------
-  // Keyboard support
-  // -------------------------------
-
-  window.handleKeyPress = function (event) {
-    if (event.key === 'Enter') {
-      generateAnonymizedUrl();
-    }
-  };
-
-  // -------------------------------
-  // Clipboard handling
-  // -------------------------------
-
-  window.copyToClipboard = function () {
-    const input = document.getElementById('anonymizedUrl');
-    if (!input.value) return;
-
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(input.value).catch(() => {});
-    } else {
-      input.focus();
-      input.select();
-      document.execCommand('copy');
-    }
-  };
+menuToggle.hidden = false;
+menuToggle.addEventListener('click', () => setMenuOpen(siteMenu.hidden));
+document.addEventListener('click', event => {
+  const section = event.target.closest('[data-section]');
+  if (section) {
+    const page = document.getElementById(section.dataset.section);
+    pages.forEach(item => { item.hidden = item !== page; });
+    setMenuOpen(false);
+    page.querySelector('h1').focus();
+  } else if (!menuToggle.contains(event.target) && !siteMenu.contains(event.target)) {
+    setMenuOpen(false);
+  }
 });
 
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !siteMenu.hidden) {
+    setMenuOpen(false);
+    menuToggle.focus();
+  }
+});
 
-    
+const form = document.getElementById('linkForm');
+const input = document.getElementById('urlInput');
+const error = document.getElementById('urlError');
+const outputSection = document.getElementById('anonymizedUrlSection');
+const output = document.getElementById('anonymizedUrl');
+const preview = document.getElementById('useLink');
+const status = document.getElementById('linkStatus');
+
+document.getElementById('generateButton').textContent = 'Generate link';
+
+function parseDestination(value) {
+  if (!value || /[^\x20-\x7e]|\\/.test(value)) return null;
+
+  const candidate = value.replace(/ /g, '%20');
+  const hasScheme = /^https?:\/\//i.test(candidate);
+  const bareHost = /^(?:\[[0-9a-f:.]+\]|[a-z0-9.-]+)(?::[0-9]+)?(?:[/?#]|$)/i;
+  if (!hasScheme && !bareHost.test(candidate)) return null;
+
+  const destination = hasScheme ? candidate : 'https://' + candidate;
+  if (destination.length > 4096 || /^https?:\/\/[/\s]/i.test(destination)) return null;
+
+  try {
+    return new URL(destination);
+  } catch {
+    return null;
+  }
+}
+
+function showInputError(message) {
+  input.setAttribute('aria-invalid', 'true');
+  error.textContent = message;
+  input.focus();
+}
+
+input.addEventListener('input', () => {
+  input.removeAttribute('aria-invalid');
+  error.textContent = '';
+  outputSection.hidden = true;
+  status.textContent = '';
+});
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const value = input.value.trim();
+  const parsed = parseDestination(value);
+  const host = parsed?.hostname.replace(/\.$/, '');
+  const serviceHosts = [location.hostname.replace(/\.$/, ''), 'anonymz.io', 'www.anonymz.io'];
+
+  if (!parsed || parsed.username || parsed.password || parsed.port === '0' || serviceHosts.includes(host)) {
+    showInputError('Enter a valid HTTP or HTTPS URL for another site.');
+    return;
+  }
+
+  const shareLink = new URL('/', location.origin);
+  shareLink.searchParams.set('url', value);
+  if (shareLink.search.length > 8000) {
+    showInputError('The shareable link is too long. Use a shorter destination URL.');
+    return;
+  }
+
+  output.value = shareLink.href;
+  preview.href = shareLink.href;
+  outputSection.hidden = false;
+  status.textContent = 'Link ready.';
+});
+
+document.getElementById('copyLink').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(output.value);
+    status.textContent = 'Link copied.';
+  } catch {
+    output.focus();
+    output.select();
+    status.textContent = 'Link selected. Use your device’s copy command.';
+  }
+});

@@ -1,0 +1,46 @@
+# Apache 2.4 with mod_alias, mod_dir, mod_headers, mod_rewrite, mod_ssl,
+# and a PHP handler already configured for this site.
+LogFormat "%t \"%m %U %H\" %>s %b" anonymz_privacy
+
+<VirtualHost *:80>
+    ServerName anonymz.io
+    ServerAlias www.anonymz.io
+
+    CustomLog ${APACHE_LOG_DIR}/anonymz.io-access.log anonymz_privacy
+    Redirect permanent / https://anonymz.io/
+</VirtualHost>
+
+<VirtualHost *:443>
+    ServerName anonymz.io
+    ServerAlias www.anonymz.io
+    DocumentRoot /var/www/anonymz
+
+    SSLEngine on
+    SSLCertificateFile /etc/letsencrypt/live/anonymz.io/fullchain.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/anonymz.io/privkey.pem
+
+    <Directory "/var/www/anonymz">
+        Options FollowSymLinks
+        AllowOverride None
+        Require all granted
+        DirectoryIndex index.html
+
+        RewriteEngine On
+        RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F]
+        RewriteCond %{QUERY_STRING} !^$
+        RewriteRule ^$ redirect.php [L]
+    </Directory>
+
+    ErrorDocument 404 /404.html
+    ErrorDocument 500 /500.html
+    ErrorLog ${APACHE_LOG_DIR}/anonymz.io-error.log
+    CustomLog ${APACHE_LOG_DIR}/anonymz.io-access.log anonymz_privacy
+
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    Header always set X-Frame-Options "DENY"
+    Header always set X-Content-Type-Options "nosniff"
+    Header onsuccess unset Referrer-Policy
+    Header always set Referrer-Policy "no-referrer"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+</VirtualHost>

@@ -1,195 +1,170 @@
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #23272A; /* Discord dark theme background */
-        color: #FFFFFF;
-        margin: 0;
-        padding: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 100vh;
-        text-align: center;
-    }
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #23272a;
+  color: #f7f8fa;
+}
 
-    .container {
-        background-color: #2C2F33; /* Discord panel color */
-        border-radius: 10px;
-        padding: 20px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        max-width: 600px;
-        margin: auto;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    .button {
-        display: inline-block;
-        padding: 10px 20px;
-        margin-top: 20px;
-        background-color: #7289DA; /* Discord primary color */
-        color: #FFFFFF;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-        text-decoration: none;
-        font-size: 16px;
-    }
+[hidden] {
+  display: none !important;
+}
 
-    .button:hover {
-        background-color: #677BC4; /* Slightly darker shade for hover effect */
-    }
-    
-    .url-input, .url-output {
-        width: 80%;
-        padding: 10px;
-        margin: 10px 0;
-        border: 1px solid #7289DA;
-        border-radius: 4px;
-        color: #FFFFFF;
-        background-color: #2C2F33;
-    }
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 4rem 1rem 1rem;
+  display: grid;
+  place-items: center;
+  line-height: 1.5;
+}
 
-    .url-output {
-        word-wrap: break-word;
-    }
+.container {
+  width: min(100%, 40rem);
+  padding: clamp(1rem, 5vw, 2rem);
+  background: #2c2f33;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px #0005;
+  text-align: center;
+}
 
-    .url-section {
-        margin-top: 20px;
-        text-align: center;
-    }
+h1 {
+  margin: 0 0 .75rem;
+  line-height: 1.2;
+}
 
-    .url-section input, .url-section .button-group {
-        margin: 5px 0;
-    }
+p {
+  margin: .75rem 0;
+}
 
-    .button-group button, .button-group a {
-        margin-right: 5px;
-    }
+form {
+  margin-top: 1.5rem;
+}
 
-    /* Hamburger Menu styles */
-    .nav-icon {
-        cursor: pointer;
-        display: block;
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        z-index: 1000;
-        user-select: none;
-    }
+label {
+  display: block;
+  font-weight: 600;
+}
 
-    .nav-icon div {
-        width: 30px;
-        height: 3px;
-        background-color: #ffffff;
-        margin: 6px 0;
-        transition: 0.4s;
-    }
+input,
+button {
+  font: inherit;
+}
 
-    /* Rotate first bar */
-    .change .bar1 {
-        -webkit-transform: rotate(-45deg) translate(-5px, 6px);
-        transform: rotate(-45deg) translate(-5px, 6px);
-    }
+input {
+  width: min(100%, 32rem);
+  margin: .4rem 0;
+  padding: .65rem .8rem;
+  border: 1px solid #929fca;
+  border-radius: 6px;
+  color: inherit;
+  background: #23272a;
+}
 
-    /* Fade out the second bar */
-    .change .bar2 {
-        opacity: 0;
-    }
+input::placeholder {
+  color: #a7adba;
+}
 
-    /* Rotate last bar */
-    .change .bar3 {
-        -webkit-transform: rotate(45deg) translate(-5px, -6px);
-        transform: rotate(45deg) translate(-5px, -6px);
-    }
+.button,
+.nav-icon {
+  display: inline-block;
+  padding: .6rem .9rem;
+  border: 0;
+  border-radius: 6px;
+  color: #171b29;
+  background: #aab9f5;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
 
-    .nav-content {
-        display: none;
-        position: absolute;
-        background-color: #2C2F33;
-        min-width: 160px;
-        box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
-        z-index: 999; /* Ensure it's below the nav-icon but above everything else */
-        right: 10px;
-        top: 45px; /* Adjusted to better align below the hamburger icon */
-    }
+.button:hover,
+.nav-icon:hover {
+  background: #c3ceff;
+}
 
-    .nav-content a {
-        color: white;
-        padding: 12px 16px;
-        text-decoration: none;
-        display: block;
-        text-align: left;
-    }
+:focus-visible {
+  outline: 2px solid #d4deff;
+  outline-offset: 3px;
+}
 
-    .nav-content a:hover {
-        background-color: #677BC4; /* Slightly darker shade for hover effect */
-    }
+.button-group,
+.site-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .75rem;
+}
 
-    .show {
-        display: block; /* Ensures the dropdown shows when the class is added */
-    }
+.site-links {
+  margin-top: 1.5rem;
+}
 
-        #aboutSection {
-            color: #FFFFFF;
-            text-align: left;
-            margin-bottom: 20px;
-        }
-        
-        .text-link {
-            color: #7289DA; /* Example: primary color for links */
-            text-decoration: underline; /* Underlines to signify it's clickable */
-        }
+.text-link,
+.site-links a {
+  color: #b6c6ff;
+}
 
-        #aboutSection h1, #aboutSection h2 {
-            color: #7289DA;
-        }
+#anonymizedUrlSection {
+  margin-top: 1.25rem;
+}
 
-        #aboutSection p {
-            margin-bottom: 20px;
-        }
+.status {
+  color: #d4defc;
+}
 
-        #aboutSection ul {
-            list-style: none;
-            padding: 0;
-            margin-bottom: 20px;
-        }
+.status:empty {
+  margin: 0;
+}
 
-        #aboutSection li {
-            padding-left: 20px;
-            margin-bottom: 10px;
-            position: relative;
-        }
+.error {
+  color: #ffb5b5;
+}
 
-        #aboutSection li::before {
-            content: "";
-            width: 8px;
-            height: 8px;
-            background-color: #7289DA;
-            border-radius: 50%;
-            position: absolute;
-            left: 0;
-            top: 12px;
-        }
+.destination-url {
+  padding: .75rem;
+  border-radius: 6px;
+  background: #23272a;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
 
-        .button-group {
-            margin-top: 20px;
-        }
-        
-                #usageSection {
-            background-color: #2C2F33; /* Discord panel color */
-            color: #FFFFFF;
-            padding: 20px;
-            border-radius: 10px;
-            margin-top: 20px;
-        }
+.nav-icon,
+.nav-content {
+  position: absolute;
+  right: 1rem;
+}
 
-        #usageSection h2, #usageSection h3 {
-            color: #7289DA; /* Discord primary color */
-        }
+.nav-icon {
+  top: .75rem;
+}
 
-        #usageSection pre, #usageSection code {
-            background-color: #23272A; /* Discord dark theme background */
-            color: #FFFFFF;
-            padding: 10px;
-            border-radius: 5px;
-            display: block;
-            word-wrap: break-word;
-        }
+.nav-content {
+  top: 3.6rem;
+  z-index: 1;
+  min-width: 8rem;
+  padding: .25rem;
+  border-radius: 6px;
+  background: #2c2f33;
+  box-shadow: 0 4px 12px #0008;
+}
+
+.nav-content button {
+  display: block;
+  width: 100%;
+  padding: .55rem .75rem;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.nav-content button:hover {
+  background: #414754;
+}
