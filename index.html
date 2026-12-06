@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <title>AnonymZ.io</title>
   <link rel="stylesheet" href="/assets/app.css?v=2">
-  <script src="/assets/app.js?v=2" defer></script>
+  <script src="/assets/app.js?v=3" defer></script>
 </head>
 <body class="home-page">
   <button class="nav-icon" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="siteMenu" hidden>
@@ -21,7 +21,7 @@
   <main class="container">
     <section id="home" data-page>
       <h1 tabindex="-1">Welcome to AnonymZ.io</h1>
-      <p>Share a link that hides the original referring page. Visitors can review the destination before opening it.</p>
+      <p>Open or share a link that hides the original referring page.</p>
       <p>For more information or to contribute, visit our GitHub page or join our Discord support server.</p>
 
       <div class="site-links">
@@ -30,7 +30,7 @@
         <a class="button" href="https://discord.gg/69XMGvG7fP">Discord</a>
       </div>
 
-      <form id="linkForm" method="get" action="/redirect.php">
+      <form id="linkForm" method="get" action="/preview">
         <h2>Generate Anonymized URL</h2>
         <input type="text" id="urlInput" name="url" inputmode="url" autocomplete="off"
           aria-label="Destination URL" aria-describedby="urlError"
@@ -44,7 +44,8 @@
         <input type="text" id="anonymizedUrl" readonly>
         <div class="button-group">
           <button type="button" id="copyLink" class="button">Copy link</button>
-          <a id="useLink" class="button" target="_blank" rel="noopener noreferrer">Preview link</a>
+          <a id="useLink" class="button" target="_blank" rel="noopener noreferrer">Open link</a>
+          <a id="previewLink" class="button" target="_blank" rel="noopener noreferrer">Preview link</a>
         </div>
       </div>
       <p class="status" id="linkStatus" role="status"></p>
@@ -53,7 +54,7 @@
 
     <section id="about" data-page hidden>
       <h1 tabindex="-1">About AnonymZ</h1>
-      <p>AnonymZ hides the original referring page when a visitor continues to a destination. The destination still receives the visitor’s IP address and can use its own cookies or tracking.</p>
+      <p>AnonymZ hides the original referring page when a visitor opens a destination. The destination still receives the visitor’s IP address and can use its own cookies or tracking.</p>
       <p>The destination URL is part of the shared link. Anyone with the link can read it. Keep links containing private tokens out of public posts.</p>
       <p>The application uses no accounts, cookies, or third-party telemetry. The server and its infrastructure may retain operational logs.</p>
       <p><a class="text-link" href="https://github.com/Afinity-Labs/AnonymZ">View the source on GitHub</a></p>
@@ -62,9 +63,9 @@
 
     <section id="usage" data-page hidden>
       <h1 tabindex="-1">How to use AnonymZ</h1>
-      <p>Paste an HTTP or HTTPS URL on the homepage, generate a link, then copy it to share. URLs without a scheme use HTTPS.</p>
-      <p>For integrations, append the percent-encoded destination to <code>https://anonymz.io/?url=</code>. The visitor sees the full destination and chooses whether to continue.</p>
-      <p class="destination-url"><code>https://anonymz.io/?url=https%3A%2F%2Fexample.com%2F</code></p>
+      <p>Paste an HTTP or HTTPS URL and select Open destination to visit it in a new tab. Use Copy link to share it or Preview link to see the confirmation page. URLs without a scheme use HTTPS.</p>
+      <p>For integrations, use <code>https://anonymz.io/?url=</code> to redirect immediately or <code>https://anonymz.io/preview?url=</code> to show the full destination first. Append the percent-encoded destination to either URL.</p>
+      <p class="destination-url"><code>https://anonymz.io/?url=https://example.com/</code></p>
       <button type="button" data-section="home" class="button">Return Home</button>
     </section>
   </main>

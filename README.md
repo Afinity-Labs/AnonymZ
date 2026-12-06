@@ -1,21 +1,21 @@
 # AnonymZ.io
 
-[AnonymZ.io](https://anonymz.io/) hides the original referring page when someone follows a shared link. Visitors see the destination URL and choose whether to continue. The destination still receives the visitor’s IP address and can use its own cookies or tracking.
+[AnonymZ.io](https://anonymz.io/) hides the original referring page when someone follows a shared link. Shared links redirect immediately. The destination still receives the visitor’s IP address and can use its own cookies or tracking.
 
 Anyone with the shared link can read its destination, including any query parameters. Keep links containing private tokens out of public posts. The application uses no accounts, cookies, or third-party telemetry. Hosting infrastructure may retain operational logs.
 
 ## Share a link
 
-1. Paste the destination into the homepage and select **Generate link**.
-2. Copy the generated link. Recipients see the destination before continuing.
+1. Paste the destination into the homepage and select **Open destination**. The destination opens in a new tab.
+2. Select **Copy link** to share it, or **Preview link** to review the destination on the confirmation page.
 
-For integrations, append the fully percent-encoded destination to `https://anonymz.io/?url=`. For example:
+Generated links keep the scheme and path separators readable. For example:
 
 ```text
-https://anonymz.io/?url=https%3A%2F%2Fexample.com%2F
+https://anonymz.io/?url=https://example.com/
 ```
 
-Existing links with a plain or percent-encoded destination after `?` still open the confirmation page. For new integrations, use `?url=` and encode the whole destination, including embedded `&`, `+`, and `#` characters. Bare hostnames default to HTTPS. AnonymZ preserves the destination host, path, query parameters, and fragment. Use an ASCII hostname or its Punycode form and percent-encode non-ASCII path and query characters.
+Use `/preview?url=` with the same encoded destination to show the confirmation page. Existing links with a plain or percent-encoded destination after `?` also redirect immediately. For new integrations, use `?url=` and encode the whole destination, including embedded `&`, `+`, and `#` characters. Bare hostnames default to HTTPS. AnonymZ preserves the destination host, path, query parameters, and fragment. Use an ASCII hostname or its Punycode form and percent-encode non-ASCII path and query characters.
 
 ## Deploy on Apache
 
@@ -26,7 +26,7 @@ Deploy `index.html`, `redirect.php`, `404.html`, `500.html`, and `assets/` to th
 
 The example vhost records request times, methods, paths, protocols, status codes, and response sizes on both ports. It omits query strings, client addresses, and referrer headers. Review any separate Apache, PHP, proxy, CDN, or error logs and set retention to match the service’s privacy policy. Publish and generate links over HTTPS because the first request to an HTTP link exposes its query before Apache can redirect it.
 
-Run `apachectl configtest` before reloading Apache. Verify the homepage, a generated link containing repeated query parameters and a fragment, a malformed link, and a request over HTTP. Inspect the access logs to confirm a dummy destination query is absent.
+Run `apachectl configtest` before reloading Apache. Verify the homepage, a generated link containing repeated query parameters and a fragment, its `/preview` counterpart, a malformed link, and a request over HTTP. Inspect the access logs to confirm a dummy destination query is absent.
 
 ## Contributing
 

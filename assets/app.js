@@ -33,10 +33,11 @@ const input = document.getElementById('urlInput');
 const error = document.getElementById('urlError');
 const outputSection = document.getElementById('anonymizedUrlSection');
 const output = document.getElementById('anonymizedUrl');
-const preview = document.getElementById('useLink');
+const openLink = document.getElementById('useLink');
+const previewLink = document.getElementById('previewLink');
 const status = document.getElementById('linkStatus');
 
-document.getElementById('generateButton').textContent = 'Generate link';
+document.getElementById('generateButton').textContent = 'Open destination';
 
 function parseDestination(value) {
   if (!value || /[^\x20-\x7e]|\\/.test(value)) return null;
@@ -47,7 +48,8 @@ function parseDestination(value) {
   if (!hasScheme && !bareHost.test(candidate)) return null;
 
   const destination = hasScheme ? candidate : 'https://' + candidate;
-  if (destination.length > 4096 || /^https?:\/\/[/\s]/i.test(destination)) return null;
+  const authority = destination.slice(destination.indexOf('://') + 3).split(/[/?#]/, 1)[0];
+  if (destination.length > 4096 || !authority || authority.includes('@')) return null;
 
   try {
     return new URL(destination);
@@ -76,22 +78,25 @@ form.addEventListener('submit', event => {
   const host = parsed?.hostname.replace(/\.$/, '');
   const serviceHosts = [location.hostname.replace(/\.$/, ''), 'anonymz.io', 'www.anonymz.io'];
 
-  if (!parsed || parsed.username || parsed.password || parsed.port === '0' || serviceHosts.includes(host)) {
+  if (!parsed || parsed.port === '0' || serviceHosts.includes(host)) {
     showInputError('Enter a valid HTTP or HTTPS URL for another site.');
     return;
   }
 
   const shareLink = new URL('/', location.origin);
   shareLink.searchParams.set('url', value);
+  shareLink.search = shareLink.search.replace(/%3A/g, ':').replace(/%2F/g, '/');
   if (shareLink.search.length > 8000) {
     showInputError('The shareable link is too long. Use a shorter destination URL.');
     return;
   }
 
   output.value = shareLink.href;
-  preview.href = shareLink.href;
+  openLink.href = shareLink.href;
+  previewLink.href = '/preview' + shareLink.search;
   outputSection.hidden = false;
   status.textContent = 'Link ready.';
+  openLink.click();
 });
 
 document.getElementById('copyLink').addEventListener('click', async () => {

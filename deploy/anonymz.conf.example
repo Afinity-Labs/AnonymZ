@@ -27,6 +27,7 @@ LogFormat "%t \"%m %U %H\" %>s %b" anonymz_privacy
 
         RewriteEngine On
         RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F]
+        RewriteRule ^preview/?$ redirect.php [L]
         RewriteCond %{QUERY_STRING} !^$
         RewriteRule ^$ redirect.php [L]
     </Directory>

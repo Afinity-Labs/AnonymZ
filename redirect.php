@@ -67,13 +67,15 @@ header('X-Robots-Tag: noindex, nofollow');
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $query = $_SERVER['QUERY_STRING'] ?? '';
+$path = explode('?', $_SERVER['REQUEST_URI'] ?? '', 2)[0];
+$isPreview = $path === '/preview' || $path === '/preview/';
 $destination = null;
 $error = 'Enter a valid HTTP or HTTPS destination on the homepage.';
 
 if ($method !== 'GET' && $method !== 'HEAD') {
     header('Allow: GET, HEAD');
     http_response_code(405);
-    $error = 'Open this link in a browser to preview its destination.';
+    $error = 'Open this link in a browser.';
 } elseif (strlen($query) <= 3 * 4096 + 4) {
     $destination = validateDestination(readDestination($query));
     if ($destination === null) {
@@ -82,6 +84,11 @@ if ($method !== 'GET' && $method !== 'HEAD') {
 } else {
     http_response_code(400);
     $error = 'The destination link is too long.';
+}
+
+if ($destination !== null && !$isPreview) {
+    header('Location: ' . $destination['url'], true, 302);
+    exit;
 }
 ?>
 <!doctype html>

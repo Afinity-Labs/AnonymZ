@@ -4,6 +4,7 @@ DirectoryIndex index.html
 
 RewriteEngine On
 RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F]
+RewriteRule ^preview/?$ redirect.php [L]
 RewriteCond %{QUERY_STRING} !^$
 RewriteRule ^$ redirect.php [L]
 
